@@ -107,6 +107,13 @@ textarea{resize:none;display:block}
   </form>
 </div>
 <div id="toast" role="status"></div>
+<style>
+#go{position:fixed;inset:0;width:100%;border:0;border-radius:0;box-shadow:none;background:#1c2230b8;color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
+#go:active{transform:none;box-shadow:none}
+#go b{font:400 clamp(30px,9vw,60px)/1.1 Bungee,Rubik,sans-serif;background:var(--blue);border:4px solid #fff;border-radius:14px;padding:16px 24px 18px}
+#go span{font-weight:600;max-width:24em}
+</style>
+<button id="go" hidden><b>Tap to start</b><span>This turns on the sound and full screen. Turn your media volume up first.</span></button>
 
 <style>
 dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:3px solid var(--line);border-radius:12px;padding:0;color:var(--ink);background:#fff;overflow:auto}
@@ -152,7 +159,9 @@ dialog .s{font-size:14px}
     <p class="s">A Gemini key from aistudio.google.com/apikey. Without it, a simple built-in judge scores the stories.</p>
     <p><button type="button" id="aiT">Test the AI guard</button></p><p id="aiR" role="status" class="s"></p>
     <button type="button" id="mk">Make my PRISM link</button>
-    <div id="res" hidden><input id="out" readonly aria-label="PRISM link"><p class="s"><button type="button" id="cp">Copy link</button></p><p class="s">In PRISM: My Studio, Widget, Web, then paste this link. Your keys are inside the link, so never show the link on stream.</p></div>
+    <div id="res" hidden><input id="out" readonly aria-label="PRISM link"><p class="s"><button type="button" id="cp">Copy link</button></p><p class="s">In PRISM: My Studio, Widget, Web, then paste this link. Your keys are inside the link, so never show the link on stream.</p>
+      <p><b>No sound in the widget?</b> Use PRISM's Screen mode and play the game in this browser instead.</p>
+      <p><button type="button" id="recB">Open for screen recording</button></p></div>
   </section>
   <h3>Town</h3>
   <button type="button" id="clr">Remove everyone from the town</button>
@@ -161,7 +170,10 @@ dialog .s{font-size:14px}
 <script>
 {
 const $=i=>document.getElementById(i),B=document.body,PI=Math.PI,sin=Math.sin,cos=Math.cos,rnd=(a=1,b=0)=>b+Math.random()*(a-b),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
-const inClaude=!!window.claude||/claude/i.test(location.hostname)||self!==top,H=new URLSearchParams(inClaude?'':location.hash.slice(1)),TEST=location.hash==='#test';
+const inClaude=!!window.claude||/claude/i.test(location.hostname)||self!==top,H=new URLSearchParams((()=>{let h=inClaude?'':location.hash.slice(1);
+ /* screen recording: the keys leave the address bar before anyone can see them */
+ try{if(h==='rec')h=sessionStorage.getItem('itt_rec')||'';else if(/(^|&)rec=1/.test(h)){sessionStorage.setItem('itt_rec',h);history.replaceState(null,'',location.href.split('#')[0]+'#rec')}}catch{}return h})()),REC=!!H.get('rec'),TEST=location.hash==='#test';
+addEventListener('hashchange',()=>{if(!inClaude&&/live=1|^#rec$/.test(location.hash))location.reload()});
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('itt_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('itt_'+k,JSON.stringify(v))}catch{}}};
 
 /* ---------- matrices (column major) ---------- */
@@ -364,7 +376,7 @@ const turn=(c,yaw,d=.3)=>{const a=c.yaw;let b=(yaw-a)%(2*PI);if(b>PI)b-=2*PI;if(
 async function walk(c,x,z,v=7){const x0=c.x,z0=c.z,d=Math.hypot(x-x0,z-z0);turn(c,Math.atan2(x-x0,z-z0),.2);c.anim='walk';let st=0;await tween(d/v,t=>{c.x=mix(x0,x,t);c.z=mix(z0,z,t);if(t*d>st){st+=2.500;snd.step()}});c.anim='idle'}
 
 /* ---------- sound ---------- */
-let ac=null,sound=store.get('snd',true);const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{}};addEventListener('pointerdown',wake);addEventListener('keydown',wake);if(H.get('live'))wake();
+let ac=null,sound=store.get('snd',true);const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch{}};addEventListener('pointerdown',wake);addEventListener('keydown',wake);if(H.get('live')){wake();setInterval(()=>{if(ac&&ac.state!=='running')wake()},3000)}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
 const tone=(f,d,{to=f,type='square',v=.06,at=0}={})=>{if(!ac||!sound||ac.state!=='running')return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,to),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
 const noise=(d,f,v=.15,at=0)=>{if(!ac||!sound||ac.state!=='running')return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='lowpass';q.frequency.value=f;g.gain.value=v;s.connect(q).connect(g).connect(ac.destination);s.start(ac.currentTime+at)};
 const snd={step:()=>noise(.07,900,.12),blip:(rb,p)=>rb?tone(rnd(420,330),.05,{v:.035}):tone(p*rnd(1.150,.9),.06,{type:'triangle',v:.09}),gate(){tone(70,1.600,{to:110,type:'sawtooth',v:.05});noise(1.500,400,.3);noise(.3,300,.6,1.500)},win(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.28,{at:i*.11,type:'triangle',v:.13}))},lose(){[392,370,349,294].forEach((f,i)=>tone(f,i===3?.8:.28,{at:i*.27,to:i===3?220:f*.97,type:'sawtooth',v:.06}))},kick(){noise(.35,500,.9);tone(160,.3,{to:40,type:'sine',v:.5})},fall:()=>tone(900,1.300,{to:90,type:'sine',v:.14}),pop(){noise(.15,2500,.4);tone(300,.15,{to:90,v:.12})},ting:()=>{tone(1760,.5,{type:'sine',v:.14});tone(2637,.7,{type:'sine',v:.1,at:.07})},buzz:()=>tone(130,.4,{to:110,v:.1}),siren(){for(let i=0;i<6;i++)tone(i%2?620:880,.2,{at:i*.2,type:'triangle',v:.12})},clang(){noise(.25,3500,.5);for(const f of[311,523,831])tone(f,.5,{v:.05})},coin(){tone(988,.1,{v:.08});tone(1319,.45,{v:.08,at:.09})},bleep:()=>tone(1000,.8,{type:'sine',v:.12})};
@@ -574,13 +586,17 @@ $('liveNo').hidden=!inClaude;$('liveYes').hidden=inClaude;
 $('mk').onclick=()=>{const q=new URLSearchParams({live:'1',pick:$('mood').value}),tw=$('tw').value.trim().replace(/^.*twitch\.tv\//i,'').replace(/[^\w]/g,'').toLowerCase(),yt=ytId($('yt').value.trim()),k=$('key').value.replace(/\s/g,''),g=$('gk').value.replace(/\s/g,'');if(!tw&&!yt){toast('Add a Twitch channel or a YouTube link first.');return}if(yt&&!k){toast('YouTube chat needs the YouTube key.');return}if(yt&&/^AQ\./.test(k)){toast('That is an AI key. Put it in the AI guard box, and the AIza key in the YouTube box.');return}if(tw)q.set('tw',tw);if(yt)q.set('yt',yt);if(k)q.set('key',k);if(g)q.set('gk',g);if(magic()!=='in this town')q.set('say',magic());for(const i of['sw','sl'])if($(i).value.trim())q.set(i,$(i).value.trim());q.set('jt',$('jt').value);q.set('js',$('js').value);$('out').value=location.href.split('#')[0]+'#'+q;$('res').hidden=false};
 $('oldL').oninput=()=>{const t=$('oldL').value.trim(),i=t.indexOf('#');if(i<0)return;const q=new URLSearchParams(t.slice(i+1));if(!q.get('tw')&&!q.get('yt'))return;const y=q.get('yt')||'',k=q.get('key')||'',g=q.get('gk')||'';$('tw').value=q.get('tw')||'';$('yt').value=/^UC[\w-]{22}$/.test(y)?'https://youtube.com/channel/'+y:y;$('key').value=/^AQ\./.test(k)?'':k;$('gk').value=g||(/^AQ\./.test(k)?k:'');if(q.get('pick'))$('mood').value=q.get('pick');for(const[a,b]of[['jt','jt'],['js','js'],['sw','sw'],['sl','sl'],['say','magic']])if(q.get(a))$(b).value=q.get(a);mg();$('oldL').value='';toast('Filled in from your old link.')};
 $('aiT').onclick=async()=>{const k=$('gk').value.replace(/\s/g,''),o=$('aiR'),b=$('aiT');if(!k){o.textContent='Paste your AI guard key first.';return}b.disabled=true;o.textContent='Asking Officer Bolt...';for(const m in rest)delete rest[m];try{const v=clean(await gemini(prompt('Tester','in this town a duck became mayor because it was the only one who answered every question. Then the bread budget tripled.'),k));o.textContent=`It works! Officer Bolt scored a test story ${v.score}/100 and said: ${v.say}`}catch(e){o.textContent='It did not work. '+(AIWHY[e.why]||'Unknown problem: '+e.message)+(e.message?` (${e.message.trim()})`:'')}b.disabled=false};
+$('recB').onclick=()=>{location.hash=$('out').value.split('#')[1]+'&rec=1'};
 $('cp').onclick=()=>navigator.clipboard?.writeText($('out').value).then(()=>$('cp').textContent='Copied',()=>{$('out').select()});
 
 /* ---------- start ---------- */
 const G=window.G={force:null};if(TEST)Object.assign(G,{step,render,chat,badWord,okName,ai(v){sample=v},jail,events,hud,tip,coins,simple,parseIRC,ytId,cam,shot,cut,guard,queue,SHOT,get visitor(){return visitor},get clock(){return clock},get playing(){return playing},get speed(){return speed},set speed(v){speed=v},judge:r=>{sample={json:async()=>r}},set door(v){door=v}});
 function start(d={}){$('mood').value=H.get('pick')||d.m||store.get('mood','60');$('magic').value=H.get('say')||d.w||store.get('magic','in this town');if(d.n)$('nm').value=d.n;if(d.s)$('story').value=d.s;for(const[i,v]of[['jt','3'],['js','15'],['sw',''],['sl','']])$(i).value=H.get(i)??store.get(i,v);mg();
- if(H.get('live')){B.classList.add('live');$('wait').textContent=RULE}hud();if(!inClaude){if(H.get('tw'))twitch(H.get('tw').replace(/\W/g,'').toLowerCase());if(H.get('yt')){if(key)youtube(H.get('yt'));else status('yt','YouTube chat needs a Google API key in the link.')}}
- doorman();if(!TEST&&gl){let a=0;const lp=t=>{requestAnimationFrame(lp);const dt=Math.min((t-a)/1000||0,.05);a=t;step(dt);render()};requestAnimationFrame(lp)}}
+ if(H.get('live')){B.classList.add('live');$('wait').textContent=RULE}hud();const begin=()=>{if(!inClaude){if(H.get('tw'))twitch(H.get('tw').replace(/\W/g,'').toLowerCase());if(H.get('yt')){if(key)youtube(H.get('yt'));else status('yt','YouTube chat needs a Google API key in the link.')}}doorman()};
+
+ if(REC){let lock=null;const full=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{})},awake=()=>navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});$('wait').textContent='';$('go').hidden=false;
+  $('go').onclick=()=>{$('go').hidden=true;wake();sound=true;setTimeout(()=>snd.win(),250);full();awake();addEventListener('click',full);document.addEventListener('visibilitychange',()=>{if(!document.hidden){awake();wake()}});$('wait').textContent=RULE;begin()}}else begin();
+if(!TEST&&gl){let a=0;const lp=t=>{requestAnimationFrame(lp);const dt=Math.min((t-a)/1000||0,.05);a=t;step(dt);render()};requestAnimationFrame(lp)}}
 document.fonts?.load('400 60px Bungee').then(()=>signs.forEach(s=>s.draw())).catch(()=>{});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
