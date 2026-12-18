@@ -148,6 +148,58 @@ dl.keys dd{margin:0;color:var(--mute)}
 .toast{background:#262b36;border:1px solid #3d4556;border-radius:8px;padding:8px 12px;box-shadow:0 8px 24px #000a;display:flex;gap:10px;align-items:center;pointer-events:auto;max-width:560px}
 .toast.err{border-color:#7f1d1d;background:#3b1414}
 @media (max-width:1100px){body{grid-template-columns:1fr 260px}#docks{grid-template-columns:1fr 1fr 1.4fr 1fr}}
+#mnav,.phone-only{display:none}
+body.phone .phone-only{display:block}
+body.phone .desk-only{display:none!important}
+@media (max-width:820px),(pointer:coarse) and (max-height:540px){
+ body{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:"top" "main" "panel" "status" "nav";height:100dvh;font-size:14px}
+ #top{height:48px;padding:0 6px 0 10px}
+ #top .brand{font-size:14px}
+ #sceneName{margin-left:4px}
+ #top #bGame,#top #bProj{display:none}
+ .tabs button{white-space:nowrap;flex:none;padding:10px 12px}
+ #bSet .lbl{display:none}
+ #bSet{width:40px;height:40px;padding:0;justify-content:center}
+ #main{height:min(calc(100vw / var(--ar,1.7778) + 12px),46dvh);padding:6px}
+ #docks,#chat{grid-area:panel;border:0;border-top:1px solid var(--line)}
+ #docks{display:block;overflow:hidden}
+ #docks>.dock{display:none;height:100%;border:0}
+ body[data-m=scenes] #dkScenes,body[data-m=sources] #dkSources,body[data-m=audio] #dkAudio,body[data-m=live] #dkLive{display:flex}
+ body[data-m=chat] #docks{display:none}
+ body:not([data-m=chat]) #chat{display:none}
+ #mnav{grid-area:nav;display:flex;border-top:1px solid var(--line);background:var(--panel);padding-bottom:env(safe-area-inset-bottom)}
+ #mnav button{flex:1;border:0;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:54px;font-size:11px;color:var(--mute)}
+ #mnav button svg{width:20px;height:20px}
+ #mnav button.on{color:var(--ink);box-shadow:inset 0 2px 0 var(--acc)}
+ #mnav button.live-on{color:#fca5a5}
+ #status{gap:10px;padding:0 8px;height:26px}
+ #stRes{display:none}
+ .list li{min-height:46px}
+ .list li button{width:38px;height:38px}
+ .tools{padding:6px}
+ .tools button.icon{width:44px;height:40px}
+ .ch button{width:40px;height:36px}
+ .ch canvas{height:10px}
+ .ctl{padding:12px;gap:10px}
+ .ctl .big{min-height:48px;font-size:15px}
+ input,select,textarea,button{min-height:38px;font-size:16px}
+ input[type=range]{min-height:30px}
+ #chatTest input{font-size:16px}
+ #dProps{width:100%;max-width:100%;margin:auto 0 0;height:58dvh;max-height:58dvh;border-radius:14px 14px 0 0}
+ #dSet{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+ .f{grid-template-columns:112px 1fr}
+ .f.chk{grid-template-columns:112px auto 1fr}
+ .grid4{grid-template-columns:repeat(2,1fr)}
+ table.cmds,table.cmds tbody,table.cmds tr,table.cmds td{display:block}
+ table.cmds thead{display:none}
+ table.cmds td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mute);margin-bottom:2px}
+ table.cmds tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:8px}
+ table.cmds input,table.cmds select{width:100%!important}
+ #menu{left:8px!important;right:8px;min-width:0}
+ #menu button{min-height:44px}
+ .toast{max-width:92vw}
+ #toasts{bottom:96px}
+}
 </style>
 </head>
 <body>
@@ -157,7 +209,7 @@ dl.keys dd{margin:0;color:var(--mute)}
   <div class="grow"></div>
   <button id="bGame" title="Open the In This Town game in a new window, then capture it">Open In This Town</button>
   <button id="bProj" title="Show the program output in its own window">Projector</button>
-  <button id="bSet"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+  <button id="bSet"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lbl">Settings</span></button>
 </header>
 
 <main id="main"><div id="stage"><canvas id="pgm"></canvas><canvas id="ovl"></canvas></div></main>
@@ -169,7 +221,7 @@ dl.keys dd{margin:0;color:var(--mute)}
 </aside>
 
 <section id="docks">
-  <div class="dock">
+  <div class="dock" id="dkScenes">
     <div class="dhead">Scenes</div>
     <ul class="list" id="sceneList"></ul>
     <div class="tools">
@@ -180,7 +232,7 @@ dl.keys dd{margin:0;color:var(--mute)}
       <button class="icon" id="scDup" title="Duplicate scene"></button>
     </div>
   </div>
-  <div class="dock">
+  <div class="dock" id="dkSources">
     <div class="dhead">Sources</div>
     <ul class="list" id="srcList"></ul>
     <div class="tools">
@@ -191,17 +243,18 @@ dl.keys dd{margin:0;color:var(--mute)}
       <button class="icon" id="srDown" title="Move down"></button>
     </div>
   </div>
-  <div class="dock">
+  <div class="dock" id="dkAudio">
     <div class="dhead">Audio mixer</div>
     <div id="mixer"></div>
   </div>
-  <div class="dock">
+  <div class="dock" id="dkLive">
     <div class="dhead">Controls</div>
     <div class="ctl">
       <div class="tr"><select id="trType" title="Scene transition"><option value="cut">Cut</option><option value="fade">Fade</option><option value="slide">Slide</option><option value="black">Fade to black</option></select><input id="trDur" type="number" min="0" max="5000" step="50" title="Transition length in ms"></div>
       <button class="big" id="bStream">Start streaming</button>
       <div class="tr"><button class="big" id="bRec" style="flex:1">Start recording</button><button class="icon big" id="bPause" title="Pause recording" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></div>
       <small id="outHint"></small>
+      <p class="hint phone-only" style="margin:4px 0 0">Keep Chrome open on this screen while you're live. Switching apps or locking the phone pauses the stream. The screen stays on by itself while you're live or recording.</p>
     </div>
   </div>
 </section>
@@ -215,6 +268,13 @@ dl.keys dd{margin:0;color:var(--mute)}
   <span id="stRes"></span>
 </footer>
 
+<nav id="mnav" aria-label="Panels">
+  <button type="button" data-m="scenes"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Scenes</button>
+  <button type="button" data-m="sources"><svg class="i" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Sources</button>
+  <button type="button" data-m="audio"><svg class="i" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Audio</button>
+  <button type="button" data-m="chat"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat</button>
+  <button type="button" data-m="live" id="mnLive"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg>Go live</button>
+</nav>
 <div id="menu" hidden></div>
 <div id="toasts"></div>
 
@@ -236,6 +296,7 @@ dl.keys dd{margin:0;color:var(--mute)}
   </div>
   <div class="body">
     <section data-pane="stream">
+      <p class="hint phone-only warn">On a phone you can go live on <b>Twitch</b> directly: set "Send through" to Direct. YouTube and other RTMP servers need the relay, which runs on a computer.</p>
       <p class="hint">Turn on each place you go live. Everything turned on starts together when you press <b>Start streaming</b>. Stream keys are saved only in this browser on this computer.</p>
       <fieldset><legend><label><input type="checkbox" data-k="yt.on"> YouTube</label></legend>
         <label class="f"><span>Stream key</span><input type="password" data-k="yt.key" autocomplete="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx-xxxx-xxxx"></label>
@@ -257,7 +318,7 @@ dl.keys dd{margin:0;color:var(--mute)}
         <label class="f"><span>WHIP address</span><input data-k="whip.url" spellcheck="false" placeholder="https://..."></label>
         <label class="f"><span>Bearer token</span><input type="password" data-k="whip.token" autocomplete="off" spellcheck="false"></label>
       </fieldset>
-      <fieldset><legend>Relay</legend>
+      <fieldset class="desk-only"><legend>Relay</legend>
         <label class="f"><span>Relay address</span><input data-k="relay" spellcheck="false"></label>
         <label class="f"><span>Video encoding</span><select data-k="encoder"><option value="encode">Relay encodes with x264 (best for Twitch/YouTube)</option><option value="copy">Browser encodes H.264 (low CPU on the relay)</option></select></label>
         <label class="f" data-show="encoder=encode"><span>x264 preset</span><select data-k="preset"><option>ultrafast</option><option>superfast</option><option>veryfast</option><option>faster</option><option>fast</option><option>medium</option></select></label>
@@ -362,7 +423,7 @@ const fontStack=f=>`"${f}",system-ui,sans-serif`;
 const TEXT_DEF={font:'Rubik',size:72,bold:true,italic:false,color:'#ffffff',outline:'#000000',ow:0,bg:'#000000',bga:0,align:'left',shadow:true};
 const TYPES={
  display:{label:'Screen, window or tab',audio:true,def:{audio:true}},
- camera:{label:'Camera',def:{device:'',res:'1280x720',fps:'30',mirror:false}},
+ camera:{label:'Camera',def:{device:'',facing:'user',res:'1280x720',fps:'30',mirror:false}},
  mic:{label:'Microphone',audio:true,def:{device:'',ns:true,ec:true,agc:false}},
  image:{label:'Image',def:{}},
  media:{label:'Video or sound file',audio:true,def:{loop:true,restart:false}},
@@ -374,7 +435,7 @@ const TYPES={
 };
 const SRC_FIELDS={
  display:[['audio','Capture sound too','check'],['_recap','Pick what to capture again','button']],
- camera:[['device','Camera','vdev'],['res','Resolution','select',['1920x1080','1280x720','640x480']],['fps','Frame rate','select',['30','60']],['mirror','Mirror','check']],
+ camera:[['facing','Which camera','select',[['user','Front (selfie)'],['environment','Back']]],['device','Camera','vdev'],['res','Resolution','select',['1920x1080','1280x720','640x480']],['fps','Frame rate','select',['30','60']],['mirror','Mirror','check']],
  mic:[['device','Microphone','adev'],['ns','Noise suppression','check'],['ec','Echo cancellation','check'],['agc','Automatic gain','check']],
  image:[['_file','Picture file','file','image/*']],
  media:[['_file','Video or sound file','file','video/*,audio/*'],['loop','Loop','check'],['restart','Restart when its scene is shown','check']],
@@ -409,12 +470,18 @@ const cur=()=>scene(P.cur);
 const srcOf=it=>P.sources[it.src];
 const uniqueName=base=>{const n=new Set(Object.values(P.sources).map(s=>s.name));if(!n.has(base))return base;for(let i=2;;i++)if(!n.has(`${base} ${i}`))return`${base} ${i}`};
 
+const firstRun=!localStorage.getItem(STORE);
 load();
+const isPhone=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820;
+const coarse=matchMedia('(pointer:coarse)').matches;
+const canCapture=!!navigator.mediaDevices?.getDisplayMedia;
+if(isPhone)document.body.classList.add('phone');
+document.body.dataset.m='live';
 
 /* ================= canvas + audio core ================= */
 const pgm=$('pgm'),ovl=$('ovl'),ctx=pgm.getContext('2d',{alpha:false}),octx=ovl.getContext('2d');
 const tcv=document.createElement('canvas'),tctx=tcv.getContext('2d');
-function setCanvasSize(){for(const c of[pgm,ovl,tcv]){c.width=S.w;c.height=S.h}fitStage();$('stRes').textContent=`${S.w}×${S.h} · ${S.fps} fps`}
+function setCanvasSize(){for(const c of[pgm,ovl,tcv]){c.width=S.w;c.height=S.h}document.body.style.setProperty('--ar',S.w/S.h);fitStage();$('stRes').textContent=`${S.w}×${S.h} · ${S.fps} fps`}
 const ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive',sampleRate:48000});
 const master=ac.createGain(),limiter=ac.createDynamicsCompressor(),masterAn=ac.createAnalyser(),dest=ac.createMediaStreamDestination();
 limiter.threshold.value=-1;limiter.knee.value=0;limiter.ratio.value=20;limiter.attack.value=.002;limiter.release.value=.1;
@@ -457,13 +524,13 @@ async function startSource(s,{gesture=false}={}){
  stopSource(s);const r=rt(s),p=s.props;r.sid=s.id;
  try{
  switch(s.type){
- case'display':{if(!gesture){r.need='Click ▶ to pick what to capture';return}
+ case'display':{if(!canCapture){r.need='This browser cannot capture the screen. Use a computer for this source';return}if(!gesture){r.need='Click ▶ to pick what to capture';return}
   const st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:S.fps},width:{ideal:S.w},height:{ideal:S.h}},audio:p.audio?{echoCancellation:false,noiseSuppression:false,autoGainControl:false}:false,selfBrowserSurface:'exclude',surfaceSwitching:'include',systemAudio:'include'});
   if(RT[s.id]!==r){st.getTracks().forEach(t=>t.stop());return}
   r.stream=st;r.need='';const vt=st.getVideoTracks()[0];vt.contentHint='detail';vt.onended=()=>{r.ready=false;r.need='Capture stopped. Click ▶ to pick again';renderSources()};
   if(!await pumpFrames(r,vt))videoFromStream(r,new MediaStream([vt]));
   const at=st.getAudioTracks()[0];if(at)attachAudio(s,ac.createMediaStreamSource(new MediaStream([at])));break}
- case'camera':{const[w,h]=p.res.split('x').map(Number);const st=await navigator.mediaDevices.getUserMedia({video:{deviceId:p.device?{exact:p.device}:undefined,width:{ideal:w},height:{ideal:h},frameRate:{ideal:+p.fps}}});
+ case'camera':{const[w,h]=p.res.split('x').map(Number);const st=await navigator.mediaDevices.getUserMedia({video:{deviceId:p.device?{exact:p.device}:undefined,facingMode:p.device?undefined:{ideal:p.facing||'user'},width:{ideal:w},height:{ideal:h},frameRate:{ideal:+p.fps}}});
   if(RT[s.id]!==r){st.getTracks().forEach(t=>t.stop());return}r.stream=st;const vt=st.getVideoTracks()[0];vt.onended=()=>{r.ready=false;r.need='Camera disconnected';renderSources()};if(!await pumpFrames(r,vt))videoFromStream(r,st);refreshDevices();break}
  case'mic':{const st=await navigator.mediaDevices.getUserMedia({audio:{deviceId:p.device?{exact:p.device}:undefined,noiseSuppression:!!p.ns,echoCancellation:!!p.ec,autoGainControl:!!p.agc,channelCount:{ideal:2}}});
   if(RT[s.id]!==r){st.getTracks().forEach(t=>t.stop());return}r.stream=st;r.audioOnly=true;r.ready=true;attachAudio(s,ac.createMediaStreamSource(st));refreshDevices();break}
@@ -560,20 +627,25 @@ function drawOverlay(){const c=octx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,
   const b=boxOf(it);c.save();c.translate(b.x+b.w/2,b.y+b.h/2);c.rotate(it.rot*Math.PI/180);c.fillStyle='rgba(124,92,255,.10)';c.fillRect(-b.w/2,-b.h/2,b.w,b.h);c.setLineDash([10*k,8*k]);c.strokeStyle='rgba(167,139,250,.8)';c.lineWidth=2*k;c.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
   c.fillStyle='#e7e9ee';c.font=`600 ${15*k}px system-ui`;c.textAlign='center';c.textBaseline='middle';c.fillText(`${s.name}: ${r?.need||'starting…'}`,0,0,b.w-10);c.restore()}
  const it=selItem();if(!it||TR||isAudioOnly(srcOf(it)))return;const b=boxOf(it);c.save();c.translate(b.x+b.w/2,b.y+b.h/2);c.rotate(it.rot*Math.PI/180);c.strokeStyle=it.lock?'#f87171':'#a78bfa';c.lineWidth=2*k;c.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
- if(!it.lock){const hs=9*k;c.fillStyle='#fff';c.strokeStyle='#5b3fd6';for(const[hx,hy]of HANDLES){c.beginPath();c.rect(hx*b.w/2-hs/2,hy*b.h/2-hs/2,hs,hs);c.fill();c.stroke()}}
+ if(!it.lock){const hs=(coarse?18:9)*k;c.fillStyle='#fff';c.strokeStyle='#5b3fd6';for(const[hx,hy]of HANDLES){c.beginPath();c.rect(hx*b.w/2-hs/2,hy*b.h/2-hs/2,hs,hs);c.fill();c.stroke()}}
  c.restore();if(snapGuides.length){c.strokeStyle='#f472b6';c.lineWidth=1.5*k;c.setLineDash([6*k,6*k]);for(const g of snapGuides){c.beginPath();if(g.x!=null){c.moveTo(g.x,0);c.lineTo(g.x,S.h)}else{c.moveTo(0,g.y);c.lineTo(S.w,g.y)}c.stroke()}}}
 const HANDLES=[[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]];
 let snapGuides=[];
 function toCanvas(e){const r=ovl.getBoundingClientRect();return{x:(e.clientX-r.left)*S.w/r.width,y:(e.clientY-r.top)*S.h/r.height}}
 function toLocal(it,b,pt){const cx=b.x+b.w/2,cy=b.y+b.h/2,a=-it.rot*Math.PI/180,dx=pt.x-cx,dy=pt.y-cy;return{x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)}}
 function hitItem(pt){const its=cur().items;for(let i=its.length-1;i>=0;i--){const it=its[i];if(!it.vis)continue;if(isAudioOnly(srcOf(it)))continue;const b=boxOf(it),l=toLocal(it,b,pt);if(Math.abs(l.x)<=b.w/2&&Math.abs(l.y)<=b.h/2)return it}return null}
-function hitHandle(it,pt){const b=boxOf(it),l=toLocal(it,b,pt),k=S.w/ovl.clientWidth,r=10*k;return HANDLES.find(([hx,hy])=>Math.abs(l.x-hx*b.w/2)<=r&&Math.abs(l.y-hy*b.h/2)<=r)}
-let drag=null;
-ovl.addEventListener('pointerdown',e=>{if(e.button!==0)return;const pt=toCanvas(e);let it=selItem(),h=it&&!it.lock&&hitHandle(it,pt);
+function hitHandle(it,pt){const b=boxOf(it),l=toLocal(it,b,pt),k=S.w/ovl.clientWidth,r=(coarse?24:10)*k;return HANDLES.find(([hx,hy])=>Math.abs(l.x-hx*b.w/2)<=r&&Math.abs(l.y-hy*b.h/2)<=r)}
+let drag=null;const pts=new Map();
+const pinchDist=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)||1};
+ovl.addEventListener('pointerdown',e=>{if(e.button!==0)return;const pt=toCanvas(e);pts.set(e.pointerId,pt);
+ if(pts.size===2){const it=selItem();if(it&&!it.lock){ovl.setPointerCapture(e.pointerId);const b=boxOf(it);drag={mode:'pinch',it,d0:pinchDist(),sx0:it.sx,sy0:it.sy,cx:b.x+b.w/2,cy:b.y+b.h/2,cw:b.cw,ch:b.ch}}return}
+ if(pts.size>2)return;let it=selItem(),h=it&&!it.lock&&hitHandle(it,pt);
  if(!h){it=hitItem(pt);selId=it?.id||null;renderSources()}if(!it)return;ovl.setPointerCapture(e.pointerId);
  const b=boxOf(it);if(h){const a=it.rot*Math.PI/180,ax=-h[0]*b.w/2,ay=-h[1]*b.h/2;drag={mode:'size',it,h,b,a,A:{x:b.x+b.w/2+ax*Math.cos(a)-ay*Math.sin(a),y:b.y+b.h/2+ax*Math.sin(a)+ay*Math.cos(a)}}}
  else if(!it.lock)drag={mode:'move',it,ox:pt.x-it.x,oy:pt.y-it.y,b}});
-ovl.addEventListener('pointermove',e=>{const pt=toCanvas(e);if(!drag){const it=selItem(),h=it&&!it.lock&&hitHandle(it,pt);ovl.style.cursor=h?(h[0]*h[1]>0?'nwse-resize':h[0]*h[1]<0?'nesw-resize':h[0]?'ew-resize':'ns-resize'):hitItem(pt)?'move':'default';return}
+ovl.addEventListener('pointermove',e=>{const pt=toCanvas(e);if(pts.has(e.pointerId))pts.set(e.pointerId,pt);
+ if(drag?.mode==='pinch'){if(pts.size<2)return;const d=drag,k=clamp(pinchDist()/d.d0,.05,20);d.it.sx=d.sx0*k;d.it.sy=d.sy0*k;d.it.x=Math.round(d.cx-d.cw*d.it.sx/2);d.it.y=Math.round(d.cy-d.ch*d.it.sy/2);return}
+ if(!drag){const it=selItem(),h=it&&!it.lock&&hitHandle(it,pt);ovl.style.cursor=h?(h[0]*h[1]>0?'nwse-resize':h[0]*h[1]<0?'nesw-resize':h[0]?'ew-resize':'ns-resize'):hitItem(pt)?'move':'default';return}
  const it=drag.it,k=S.w/ovl.clientWidth;snapGuides=[];
  if(drag.mode==='move'){let x=pt.x-drag.ox,y=pt.y-drag.oy;const b=drag.b,T=12*k;if(!e.altKey&&!it.rot){const sx=[[0,0],[S.w/2,b.w/2],[S.w,b.w]],sy=[[0,0],[S.h/2,b.h/2],[S.h,b.h]];for(const[g,o]of sx)if(Math.abs(x+o-g)<T){x=g-o;snapGuides.push({x:g});break}for(const[g,o]of sy)if(Math.abs(y+o-g)<T){y=g-o;snapGuides.push({y:g});break}}it.x=Math.round(x);it.y=Math.round(y)}
  else{const{h,b,a,A}=drag,dx=pt.x-A.x,dy=pt.y-A.y,lx=dx*Math.cos(-a)-dy*Math.sin(-a),ly=dx*Math.sin(-a)+dy*Math.cos(-a);let w=h[0]?Math.max(8,h[0]*lx):b.w,hh=h[1]?Math.max(8,h[1]*ly):b.h;
@@ -581,7 +653,7 @@ ovl.addEventListener('pointermove',e=>{const pt=toCanvas(e);if(!drag){const it=s
   const ox=h[0]*w/2,oy=h[1]*hh/2,cx=A.x+ox*Math.cos(a)-oy*Math.sin(a),cy=A.y+ox*Math.sin(a)+oy*Math.cos(a);
   let nx=cx-w/2,ny=cy-hh/2;if(!e.altKey&&!it.rot){const T=12*k;if(h[0]===1&&Math.abs(nx+w-S.w)<T){w=S.w-nx;snapGuides.push({x:S.w})}if(h[1]===1&&Math.abs(ny+hh-S.h)<T){hh=S.h-ny;snapGuides.push({y:S.h})}if(h[0]===-1&&Math.abs(nx)<T){w+=nx;nx=0;snapGuides.push({x:0})}if(h[1]===-1&&Math.abs(ny)<T){hh+=ny;ny=0;snapGuides.push({y:0})}}
   it.sx=w/b.cw;it.sy=hh/b.ch;it.x=Math.round(nx);it.y=Math.round(ny)}});
-const endDrag=()=>{if(drag){drag=null;snapGuides=[];save()}};
+const endDrag=e=>{pts.delete(e.pointerId);if(drag?.mode==='pinch'&&pts.size>=2)return;if(drag){drag=null;snapGuides=[];save()}if(pts.size)pts.clear()};
 ovl.addEventListener('pointerup',endDrag);ovl.addEventListener('pointercancel',endDrag);
 ovl.addEventListener('dblclick',e=>{const it=hitItem(toCanvas(e));if(it){selId=it.id;renderSources();openProps()}});
 ovl.addEventListener('contextmenu',e=>{e.preventDefault();const it=hitItem(toCanvas(e));if(!it)return;selId=it.id;renderSources();itemMenu(e.clientX,e.clientY)});
@@ -630,7 +702,7 @@ function renderSources(){const ul=$('srcList');ul.innerHTML='';const its=[...cur
   li.onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(a==='vis')itemAct('hide',it);else if(a==='lock')itemAct('lock',it);else if(a==='start'){startSource(s,{gesture:true})}else{selId=it.id;renderSources()}};
   li.ondblclick=e=>{if(!e.target.closest('button')){selId=it.id;openProps()}};li.oncontextmenu=e=>{e.preventDefault();selId=it.id;renderSources();itemMenu(e.clientX,e.clientY)};ul.append(li)}}
 function addMenu(x,y,above){const inScene=new Set(cur().items.map(i=>i.src)),other=Object.values(P.sources).filter(s=>!inScene.has(s.id));
- const opts=[{lbl:'New source'},...['display','camera','mic','image','media','text','timer','color','chat','alerts'].map(t=>({icon:t,label:TYPES[t].label,run:()=>addSource(t)})),'-',{icon:'web',label:'In This Town game (opens it to capture)',run:openGame}];
+ const opts=[{lbl:'New source'},...['display','camera','mic','image','media','text','timer','color','chat','alerts'].filter(t=>t!=='display'||canCapture).map(t=>({icon:t,label:TYPES[t].label,run:()=>addSource(t)})),...(canCapture?['-',{icon:'web',label:'In This Town game (opens it to capture)',run:openGame}]:[])];
  if(other.length){opts.push('-',{lbl:'Add one you already have'});for(const s of other)opts.push({icon:s.type,label:s.name,run:()=>{addItemFor(s);toast(`Added "${s.name}". Changes to it show in every scene that has it.`)}})}
  showMenu(x,y,opts,above)}
 function addItemFor(s,extra={}){const it=newItem(s.id,0,0,1,1,extra);const r=RT[s.id];
@@ -680,7 +752,7 @@ function fieldHTML([k,label,kind,opt],val,ns){const id='pf_'+ns+'_'+k,data=`data
  case'color':return`<label class="f"><span>${esc(label)}</span><input type="color" ${data} value="${esc(val)}"></label>`;
  case'number':return`<label class="f"><span>${esc(label)}</span><input type="number" ${data} value="${esc(val)}" ${opt?`min="${opt[0]}" max="${opt[1]}" step="${opt[2]}"`:''}></label>`;
  case'range':return`<label class="f"><span>${esc(label)}</span><span class="pair"><input type="range" ${data} value="${esc(val)}" min="${opt[0]}" max="${opt[1]}" step="${opt[2]}"><output style="flex:0 0 46px;text-align:right">${esc(val)}</output></span></label>`;
- case'select':return`<label class="f"><span>${esc(label)}</span><select ${data}>${opt.map(o=>`<option ${String(o)===String(val)?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+ case'select':return`<label class="f"><span>${esc(label)}</span><select ${data}>${opt.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`}).join('')}</select></label>`;
  case'vdev':case'adev':{const l=kind==='vdev'?devs.v:devs.a;return`<label class="f"><span>${esc(label)}</span><select ${data}><option value="">Default</option>${l.map((d,i)=>`<option value="${esc(d.deviceId)}" ${d.deviceId===val?'selected':''}>${esc(d.label||(kind==='vdev'?'Camera ':'Microphone ')+(i+1))}</option>`).join('')}</select></label>`}
  case'file':return`<label class="f"><span>${esc(label)}</span><input type="file" accept="${opt}" ${data}></label>`;
  case'button':return`<div class="f"><span></span><button type="button" ${data}>${esc(label)}</button></div>`;
@@ -713,7 +785,7 @@ async function propChange(el,commit){const[ns,k]=(el.dataset.p||'').split(':');i
  if(ns==='n'){s.name=v||s.name;$('pTitle').textContent=s.name;renderSources();renderMixer()}
  else if(ns==='p'){s.props[k]=v;const r=RT[s.id];if(r)r.dirty=true;
   if(s.type==='timer'&&k==='mins'&&r){r.end=Date.now()+v*60000}
-  if(commit&&({camera:['device','res','fps'],mic:['device','ns','ec','agc']}[s.type]||[]).includes(k))await startSource(s,{gesture:true}),renderMixer();
+  if(commit&&({camera:['device','facing','res','fps'],mic:['device','ns','ec','agc']}[s.type]||[]).includes(k))await startSource(s,{gesture:true}),renderMixer();
   if(s.type==='media'&&k==='loop'&&RT[s.id]?.el)RT[s.id].el.loop=v;
   if(s.type==='display'&&k==='audio'&&commit)toast('Press "Pick what to capture again" to apply.')}
  else if(ns==='i'){if(k==='w'||k==='h'){const b=boxOf(it);if(v<1)return;if(k==='w')it.sx=v/b.cw;else it.sy=v/b.ch}else it[k]=v}
@@ -807,17 +879,17 @@ function relayStart(targets){return new Promise((ok,fail)=>{let ws,done=false,mr
  if(!mime)return fail(new Error(copy?'This browser cannot encode H.264. Set Video encoding to "Relay encodes".':'This browser cannot record video for the relay.'));
  try{ws=new WebSocket(S.relay)}catch{return fail(new Error('The relay address is not valid.'))}ws.binaryType='arraybuffer';
  const sess={name:'Relay',targets:targets.map(t=>t.name),stats:null,status:'Connecting',stop(){done=true;try{mr?.state!=='inactive'&&mr?.stop()}catch{}try{ws.send(JSON.stringify({type:'stop'}))}catch{}setTimeout(()=>{try{ws.close()}catch{}},400)}};
- const to=setTimeout(()=>{if(!done){done=true;try{ws.close()}catch{}fail(new Error(`No answer from the relay at ${S.relay}. Is it running?`))}},8000);
+ const to=setTimeout(()=>{if(!done){done=true;try{ws.close()}catch{}fail(new Error(isPhone?`${targets.map(t=>t.name).join(' and ')} need the relay, which runs on a computer. On a phone, go live on Twitch directly.`:`No answer from the relay at ${S.relay}. Is it running?`))}},8000);
  ws.onopen=()=>ws.send(JSON.stringify({type:'start',targets:targets.map(({url,key,name})=>({url,key,name})),mime,mode:copy?'copy':'encode',fps:S.fps,vbr:S.vbr,abr:S.abr,preset:S.preset,w:S.w,h:S.h}));
  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
   if(m.type==='ready'&&!mr){clearTimeout(to);const opts={mimeType:mime,audioBitsPerSecond:S.abr*1000,videoBitsPerSecond:copy?S.vbr*1000:Math.min(30e6,S.vbr*2500)};if(copy)opts.videoKeyFrameIntervalDuration=2000;
    try{mr=new MediaRecorder(programStream(),opts)}catch(err){done=true;ws.close();return fail(new Error('Could not start the encoder: '+err.message))}
    mr.ondataavailable=ev=>{if(ev.data.size&&ws.readyState===1){ws.send(ev.data);sess.backlog=ws.bufferedAmount}};mr.start(200);sess.status='Live';ok(sess)}
   else if(m.type==='stats'){sess.stats=m}
-  else if(m.type==='target'){(sess.tstat??={})[m.name]=m.status;if(m.status==='failed')toast(`${m.name} could not connect. Check its stream key and server. The other platforms keep going.`,{err:true,ms:12000})}
+  else if(m.type==='target'){const was=(sess.tstat??={})[m.name];sess.tstat[m.name]=m.status;if(m.status==='failed'&&was!=='failed'&&sess.targets.length>1)toast(`${m.name} could not connect. Check its stream key and server. The other platforms keep going.`,{err:true,ms:12000})}
   else if(m.type==='error'){toast('Relay: '+m.text,{err:true,ms:10000});if(!mr){clearTimeout(to);done=true;fail(new Error('Relay: '+m.text))}}
-  else if(m.type==='ended'){if(!done){toast('The relay stopped the stream'+(m.text?': '+m.text:'.'),{err:true,ms:12000});lostOutput(sess)}}};
- ws.onerror=()=>{};ws.onclose=()=>{clearTimeout(to);try{mr?.state!=='inactive'&&mr?.stop()}catch{}if(!done){done=true;if(!mr)fail(new Error(`Could not reach the relay at ${S.relay}. Start it first (studio/relay).`));else{toast('Lost the connection to the relay.',{err:true,ms:12000});lostOutput(sess)}}}})}
+  else if(m.type==='ended'){if(!done){done=true;toast('The relay stopped the stream'+(m.text?': '+m.text:'.'),{err:true,ms:12000});lostOutput(sess)}}};
+ ws.onerror=()=>{};ws.onclose=()=>{clearTimeout(to);try{mr?.state!=='inactive'&&mr?.stop()}catch{}if(!done){done=true;if(!mr)fail(new Error(isPhone?`${targets.map(t=>t.name).join(' and ')} need the relay, which runs on a computer. On a phone, go live on Twitch directly (Settings → Stream → Twitch → Send through: Direct).`:`Could not reach the relay at ${S.relay}. Start it first (studio/relay).`));else{toast('Lost the connection to the relay.',{err:true,ms:12000});lostOutput(sess)}}}})}
 function lostOutput(sess){if(OUT.relay===sess)OUT.relay=null;OUT.whips=OUT.whips.filter(w=>w!==sess);if(!OUT.relay&&!OUT.whips.length)OUT.live=false;renderControls();updateStatus()}
 async function whipStart(t){if(!/^https:\/\//.test(t.url))throw new Error('The WHIP address must start with https://');
  const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}],bundlePolicy:'max-bundle'});
@@ -825,7 +897,7 @@ async function whipStart(t){if(!/^https:\/\//.test(t.url))throw new Error('The W
  try{const cs=RTCRtpSender.getCapabilities('video').codecs,h=cs.filter(c=>/h264/i.test(c.mimeType)),x=cs.filter(c=>/rtx|red|ulpfec/i.test(c.mimeType));if(h.length)vt.setCodecPreferences([...h,...x])}catch{}
  const offer=await pc.createOffer();await pc.setLocalDescription(offer);
  await new Promise(ok=>{if(pc.iceGatheringState==='complete')return ok();const tm=setTimeout(ok,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(tm);ok()}})});
- let res;try{res=await fetch(t.url,{method:'POST',headers:{'Content-Type':'application/sdp',...(t.token?{Authorization:'Bearer '+t.token}:{})},body:pc.localDescription.sdp})}catch{pc.close();throw new Error('The server refused the browser (blocked or offline). Send through the relay instead.')}
+ let res;try{res=await fetch(t.url,{method:'POST',headers:{'Content-Type':'application/sdp',...(t.token?{Authorization:'Bearer '+t.token}:{})},body:pc.localDescription.sdp})}catch{pc.close();throw new Error(isPhone?'The server did not answer the browser. It may not accept streams from browsers, or the internet connection dropped.':'The server refused the browser (blocked or offline). Send through the relay instead.')}
  if(!res.ok){pc.close();throw new Error(res.status===401||res.status===403?'The server did not accept the stream key.':`The server answered ${res.status}.`)}
  const loc=res.headers.get('Location');await pc.setRemoteDescription({type:'answer',sdp:await res.text()});
  try{const p=vt.sender.getParameters();p.degradationPreference='maintain-resolution';await vt.sender.setParameters(p)}catch{}
@@ -844,7 +916,13 @@ async function startRec(){if(OUT.rec)return;wake();const fmt=S.rec.fmt;
  mr.start(1000);OUT.rec={mr,since:Date.now(),paused:0,pausedAt:0};renderControls();updateStatus()}
 function stopRec(){if(!OUT.rec)return;OUT.rec.mr.stop();OUT.rec=null;renderControls();updateStatus()}
 function pauseRec(){const r=OUT.rec;if(!r)return;if(r.mr.state==='recording'){r.mr.pause();r.pausedAt=Date.now()}else{r.mr.resume();r.paused+=Date.now()-r.pausedAt;r.pausedAt=0}renderControls();updateStatus()}
-function renderControls(){const b=$('bStream');b.className='big'+(OUT.live?' live':'');b.textContent=OUT.starting?'Connecting…':OUT.live?'Stop streaming':'Start streaming';b.disabled=OUT.starting;
+let wakeLock=null;
+async function keepAwake(){const want=OUT.live||!!OUT.rec;if(want&&!wakeLock&&navigator.wakeLock&&document.visibilityState==='visible'){try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.onrelease=()=>{wakeLock=null}}catch{}}else if(!want&&wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}}
+let hiddenWhileLive=false;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(OUT.live||OUT.rec)hiddenWhileLive=true}else{keepAwake();if(hiddenWhileLive&&isPhone){toast('While you were away, your phone paused the studio, so the stream froze. Keep this screen open while live.',{err:true,ms:9000})}hiddenWhileLive=false}});
+for(const b of $('mnav').children)b.onclick=()=>{document.body.dataset.m=b.dataset.m;for(const x of $('mnav').children)x.classList.toggle('on',x===b);if(b.dataset.m==='chat'){const ul=$('chatList');ul.scrollTop=ul.scrollHeight}};
+$('mnav').querySelector('[data-m=live]').classList.add('on');
+function renderControls(){keepAwake();$('mnLive').classList.toggle('live-on',OUT.live||!!OUT.rec);$('mnLive').lastChild.textContent=OUT.live?'LIVE':OUT.rec?'REC':'Go live';const b=$('bStream');b.className='big'+(OUT.live?' live':'');b.textContent=OUT.starting?'Connecting…':OUT.live?'Stop streaming':'Start streaming';b.disabled=OUT.starting;
  const r=$('bRec');r.className='big'+(OUT.rec?' rec':'');r.textContent=OUT.rec?'Stop recording':'Start recording';$('bPause').disabled=!OUT.rec;$('bPause').title=OUT.rec?.mr.state==='paused'?'Resume recording':'Pause recording';
  const{rtmp,whip}=outTargets(),names=[...rtmp.map(t=>t.name),...whip.map(t=>t.name)];$('outHint').textContent=names.length?'Goes to: '+names.join(', '):'No platform set up yet — open Settings → Stream.'}
 function updateStatus(){const now=Date.now();
@@ -885,7 +963,7 @@ $('bRelayTest').onclick=()=>{const o=$('relayTest');o.textContent='Testing…';l
  ws.onopen=()=>ws.send(JSON.stringify({type:'hello'}));ws.onmessage=e=>{clearTimeout(t);try{const m=JSON.parse(e.data);o.textContent=m.ffmpeg?`Relay is running (ffmpeg ${m.ffmpeg}).`:'Relay is running, but ffmpeg was not found on that computer.'}catch{o.textContent='Something answered, but it is not the relay.'}ws.close()};ws.onerror=()=>{clearTimeout(t);o.textContent='Could not reach the relay. Is it running?'}};
 const ACTS=[['alert','Show alert'],['scene','Switch scene'],['show','Show / hide source'],['sound','Play sound']],WHO=[['all','Everyone'],['sub','Subs + mods'],['mod','Mods only']];
 function renderCmds(){const tb=$('cmdRows');tb.innerHTML='';S.cmds.forEach((c,i)=>{const tr=document.createElement('tr');
- tr.innerHTML=`<td><input data-c="cmd" value="${esc(c.cmd)}" style="width:90px"></td><td><select data-c="act">${ACTS.map(([v,l])=>`<option value="${v}" ${c.act===v?'selected':''}>${l}</option>`).join('')}</select></td><td><input data-c="target" value="${esc(c.target)}" placeholder="${c.act==='scene'?'name, or what they type':c.act==='show'?'source name':''}"></td><td><input data-c="text" value="${esc(c.text)}"></td><td><input data-c="secs" type="number" min="0" value="${c.secs}" style="width:56px" title="For show / hide: how long to show it. 0 switches it on or off."></td><td><input data-c="cool" type="number" min="0" value="${c.cool}" style="width:60px"></td><td><select data-c="who">${WHO.map(([v,l])=>`<option value="${v}" ${c.who===v?'selected':''}>${l}</option>`).join('')}</select></td><td><button type="button" class="icon" data-del title="Remove">${ic('minus')}</button></td>`;
+ tr.innerHTML=`<td data-l="Command"><input data-c="cmd" value="${esc(c.cmd)}" style="width:90px"></td><td data-l="Does"><select data-c="act">${ACTS.map(([v,l])=>`<option value="${v}" ${c.act===v?'selected':''}>${l}</option>`).join('')}</select></td><td data-l="Scene / source"><input data-c="target" value="${esc(c.target)}" placeholder="${c.act==='scene'?'name, or what they type':c.act==='show'?'source name':''}"></td><td data-l="Alert text"><input data-c="text" value="${esc(c.text)}"></td><td data-l="Secs"><input data-c="secs" type="number" min="0" value="${c.secs}" style="width:56px" title="For show / hide: how long to show it. 0 switches it on or off."></td><td data-l="Wait (s)"><input data-c="cool" type="number" min="0" value="${c.cool}" style="width:60px"></td><td data-l="Who"><select data-c="who">${WHO.map(([v,l])=>`<option value="${v}" ${c.who===v?'selected':''}>${l}</option>`).join('')}</select></td><td><button type="button" class="icon" data-del title="Remove">${ic('minus')}</button></td>`;
  tr.oninput=e=>{const k=e.target.dataset.c;if(!k)return;c[k]=e.target.type==='number'?+e.target.value:e.target.value;if(k==='cmd'&&c.cmd&&!c.cmd.startsWith('!'))c.cmd='!'+c.cmd.replace(/^!*/,'');save()};tr.querySelector('[data-del]').onclick=()=>{S.cmds.splice(i,1);renderCmds();save()};tb.append(tr)})}
 $('bCmdAdd').onclick=()=>{S.cmds.push({cmd:'!new',act:'alert',target:'',text:'{user} says hi!',secs:0,cool:30,who:'all'});renderCmds();save()};
 $('bExport').onclick=()=>{const c=structuredClone(P);for(const k of['yt','tw','rtmp'])c.settings[k].key='';c.settings.whip.token='';c.settings.chat.key='';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,1)],{type:'application/json'}));a.download='town-studio-scenes.json';a.click()};
@@ -912,10 +990,13 @@ $('trType').value=S.trans;$('trDur').value=S.tdur;$('trType').onchange=e=>{S.tra
 $('dProps').addEventListener('close',()=>{propIt=null;renderSources()});
 $('dSet').addEventListener('close',()=>{if(JSON.stringify(S.chat)!==chatSnap){chatSnap=JSON.stringify(S.chat);if(S.chat.tw||S.chat.yt)connectChat();else disconnectChat()}});
 let chatSnap=JSON.stringify(S.chat);
-setCanvasSize();setTicker();
+setCanvasSize();
+if(firstRun&&isPhone){resize(1280,720);S.tw.via='whip';save()}
+setTicker();
 for(const s of Object.values(P.sources))startSource(s);
 renderScenes();renderSources();renderMixer();renderControls();routeAudio(true);
 if(S.chat.tw||S.chat.yt)connectChat();
+$('bGame').hidden=!canCapture;
 if(!window.MediaRecorder||!window.RTCPeerConnection)toast('This browser is missing features the studio needs. Use a recent Chrome or Edge.',{err:true,ms:15000});
 window.TS={P,RT,OUT,onChat,setScene,frame,twParse,ytRef,get S(){return S},chatLog,pushAlert};
 </script>

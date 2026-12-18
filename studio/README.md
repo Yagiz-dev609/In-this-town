@@ -4,7 +4,7 @@ A streaming studio that runs in your browser, made for interactive streams on Yo
 Build scenes from your camera, screen, game, pictures, text and a live chat box. Then go live on
 YouTube and Twitch at the same time, and let viewers change the stream with chat commands.
 
-Use **Chrome or Edge** on a computer.
+Use **Chrome or Edge** on a computer, or **Chrome on an Android phone** (see "On a phone" below).
 
 ## Quick start
 
@@ -20,6 +20,21 @@ Use **Chrome or Edge** on a computer.
 5. Press **Start streaming**.
 
 Without the relay you can still build scenes, record, and stream to Twitch directly over WHIP (see below).
+
+## On a phone
+
+Open **https://yagiz-dev609.github.io/In-this-town/studio/** in Chrome. Nothing to install.
+(This address works once GitHub Pages is turned on for the repository: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.)
+
+- Tabs along the bottom switch between Scenes, Sources, Audio, Chat and Go live.
+- Tap a source in the preview to select it, drag to move it, and pinch with two fingers to resize it.
+- Camera sources can use the front or back camera (Properties → Which camera).
+- **Going live:** Twitch goes straight from the phone. In Settings → Stream → Twitch, set "Send through" to Direct (new phones set this for you).
+  YouTube needs the relay, which runs on a computer.
+- Recording works and saves to Downloads.
+- Keep Chrome open on the studio screen while you're live. Switching apps or locking the phone pauses the stream.
+  The screen stays on by itself while you're live or recording.
+- Phones can't capture the screen, so the In This Town game can't be added on a phone. Stream the game with PRISM instead.
 
 ## What it does
 
